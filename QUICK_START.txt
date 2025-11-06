@@ -1,0 +1,128 @@
+====================================================================
+GEMINI API - QUICK START GUIDE
+====================================================================
+
+Your Gemini API server is running on: http://127.0.0.1:8787
+API Key: sk-gemini-cli-innosoft-2025
+
+====================================================================
+HOW TO USE
+====================================================================
+
+OPTION 1: Run Test Script (Recommended to start)
+-------------------------------------------------
+Open a terminal and run:
+
+    cd "C:\Users\hatim\OneDrive\سطح المكتب\innosoft\faris"
+    python working_test.py
+
+This will run 4 tests to verify everything works.
+
+
+OPTION 2: Interactive Chatbot
+------------------------------
+Open a terminal and run:
+
+    cd "C:\Users\hatim\OneDrive\سطح المكتب\innosoft\faris"
+    python chatbot.py
+
+Then just type your questions! Commands:
+  - quit / exit / bye : Exit the chat
+  - clear : Start new conversation
+  - switch-pro : Use smarter (but slower) model
+  - switch-flash : Use faster model
+
+
+OPTION 3: Use with cURL (Quick Test)
+-------------------------------------
+curl -X POST http://127.0.0.1:8787/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-gemini-cli-innosoft-2025" \
+  -d "{\"model\": \"gemini-2.5-flash\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello!\"}], \"stream\": false}"
+
+
+OPTION 4: Use in Your Python Code
+----------------------------------
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8787/v1",
+    api_key="sk-gemini-cli-innosoft-2025"
+)
+
+response = client.chat.completions.create(
+    model="gemini-2.5-flash",
+    messages=[
+        {"role": "user", "content": "Your question here"}
+    ],
+    stream=False
+)
+
+print(response.choices[0].message.content)
+
+
+OPTION 5: Use with VS Code Extensions (like Cline/Cursor)
+----------------------------------------------------------
+1. Install the extension
+2. In settings, configure:
+   - API Provider: OpenAI
+   - Base URL: http://127.0.0.1:8787/v1
+   - API Key: sk-gemini-cli-innosoft-2025
+   - Model: gemini-2.5-flash
+
+
+====================================================================
+AVAILABLE MODELS
+====================================================================
+
+gemini-2.5-flash     : Fast, good for most tasks (RECOMMENDED)
+gemini-2.5-pro       : Slower but smarter, best for complex tasks
+gemini-2.5-flash-lite: Fastest, for simple queries
+
+
+====================================================================
+IMPORTANT NOTES
+====================================================================
+
+1. Make sure the server is running before using!
+   - Check if you see "Ready on http://0.0.0.0:8787" in terminal
+   - If not, run: cd gemini-cli-openai && npm run dev
+
+2. The API is FREE to use (using Google's free tier)
+
+3. Keep the server terminal open while using
+
+4. To stop the server: Press Ctrl+C
+
+5. Your API key (sk-gemini-cli-innosoft-2025) is only for
+   authenticating with YOUR local server, not Google
+
+
+====================================================================
+TROUBLESHOOTING
+====================================================================
+
+Problem: "Connection refused"
+Solution: Make sure the server is running (npm run dev)
+
+Problem: "401 Unauthorized"
+Solution: Check your API key is correct
+
+Problem: Slow responses
+Solution: Try using gemini-2.5-flash instead of pro
+
+
+====================================================================
+FILES YOU CAN RUN
+====================================================================
+
+working_test.py  : Run all tests to verify setup
+chatbot.py       : Interactive chatbot
+simple_test.py   : Simple one-message test
+
+
+====================================================================
+NEED HELP?
+====================================================================
+
+Check the full documentation: SETUP_GUIDE.md

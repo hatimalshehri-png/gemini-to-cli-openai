@@ -6,10 +6,13 @@ compatibility_flags = ["nodejs_compat"]
 
 # --- KV Namespaces ---
 kv_namespaces = [
-  { binding = "GEMINI_CLI_KV", id = "6c761101b4a34c089e6a123f2782c5fd" }
+  { binding = "GEMINI_CLI_KV", id = "987cf6b7fee144c6a175675c09e54dee" }
 ]
 
-# [vars]
+[vars]
+GEMINI_PROJECT_ID = "gen-lang-client-0384493197"
+ENABLE_REAL_THINKING = "true"
+ENABLE_AUTO_MODEL_SWITCHING = "true"
 
 
 # --- Local Development Configuration ---
